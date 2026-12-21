@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 7919661732692450527}
   - component: {fileID: 5294783879997208871}
   - component: {fileID: 7360642286440905878}
-  - component: {fileID: 6750061299243874798}
+  - component: {fileID: 6369149993550185236}
   m_Layer: 5
-  m_Name: Backpack
+  m_Name: _backpack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -80,7 +80,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 6369149993550185236}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
@@ -92,7 +92,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 274319411198978395}
   m_CullTransparentMesh: 1
---- !u!114 &6750061299243874798
+--- !u!114 &6369149993550185236
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -112,8 +112,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -132,6 +132,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8757074823107105166}
   - component: {fileID: 53996452350942019}
+  - component: {fileID: 2838712397087439936}
+  - component: {fileID: 5555347629668275905}
   m_Layer: 5
   m_Name: HomeWindow
   m_TagString: Untagged
@@ -176,16 +178,45 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
+  m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &2838712397087439936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919674711718933194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &5555347629668275905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919674711718933194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6efb5e4d8148495aadd579c56e2b284e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Airen.UI.HomeWindow
 --- !u!1 &3440366094177077907
 GameObject:
   m_ObjectHideFlags: 0
@@ -197,9 +228,9 @@ GameObject:
   - component: {fileID: 2367043736920393236}
   - component: {fileID: 578138282177371061}
   - component: {fileID: 4027248323312602445}
-  - component: {fileID: 7087038563552065227}
+  - component: {fileID: 1159884427336714802}
   m_Layer: 5
-  m_Name: Store
+  m_Name: _store
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -266,7 +297,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 7087038563552065227}
+  m_TargetGraphic: {fileID: 1159884427336714802}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
@@ -278,7 +309,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3440366094177077907}
   m_CullTransparentMesh: 1
---- !u!114 &7087038563552065227
+--- !u!114 &1159884427336714802
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -298,8 +329,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

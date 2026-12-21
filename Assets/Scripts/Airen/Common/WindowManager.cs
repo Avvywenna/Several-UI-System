@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Airen.Asset;
+using Airen.UI;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -10,18 +11,35 @@ namespace Airen.Common
     public class WindowManager : MonoSingleton<WindowManager>
     {
         private Dictionary<WindowLayer, WindowLayerEntity> _layers;
+        private List<BaseWindow> _windows;
+        private BaseWindow _top;
         private Transform _root;
         private void Awake()
         {
+            _windows ??= new List<BaseWindow>();
             RootInitial();
-            // 初始化Layer节点
             LayerInitial();
-            // 实例化layer节点并设置节点层级
         }
 
         private void Start()
         {
             OpenWindow(WindowName.HomeWindow);
+        }
+
+        private void PushWindow(BaseWindow window)
+        {
+            _windows.Add(window);
+            _top = window;
+        }
+
+        private void OnWindowOpen(BaseWindow window)
+        {
+            window.OnOpen();
+        }
+
+        private void PopWindow()
+        {
+            _windows.Remove(_top);
         }
 
         private void RootInitial()
@@ -54,27 +72,38 @@ namespace Airen.Common
             }
         }
 
-        private async void OpenWindowAsync(WindowName windowName)
+        private async Task OpenWindowAsync(WindowName windowName)
         {
             var config = WindowRegistry.Get(windowName);
-            if (config != null)
+            if (config == null) return;
+            
+            var go = await AssetManager.Instance.GetGameObjectAsync(config.Res);
+            if (go == null) return;
+            
+            if (_layers.TryGetValue(config.Layer, out var layer))
             {
-                var go = await AssetManager.Instance.GetGameObjectAsync(config.Res);
-                if (go != null)
+                layer.AddChild(go.transform);
+                if (go.TryGetComponent<BaseWindow>(out var window))
                 {
-                    var get = _layers.TryGetValue(config.Layer, out var layer);
-                    if (get)
-                    {
-                        layer.AddChild(go.transform);
-                    }
+                    PushWindow(window);
+                    OnWindowOpen(window);
                 }
             }
-            
+            else
+            {
+                AssetManager.Instance.ReleaseInstance(go);
+            }
+
         }
 
         public void OpenWindow(WindowName windowName)
         {
             OpenWindowAsync(windowName);
+        }
+
+        private void OnDestroy()
+        {
+            _windows.Clear();
         }
     }
 }

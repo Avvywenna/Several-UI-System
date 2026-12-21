@@ -2,12 +2,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace Airen.Asset
 {
+    [NoAutoStaticsCleanup]
     public class AssetManager
     {
         private static AssetManager _instance;
@@ -54,12 +56,12 @@ namespace Airen.Asset
 
         public void ReleaseInstance(GameObject go)
         {
-            // if (go == null) return;
-            // var path = _assetPaths[go];
-            // if (path == null) return;
-            //
-            // var keeper = _assets[path];
-            // keeper?.Return(go);
+            if (go == null) return;
+            var path = _assetPaths[go];
+            if (path == null) return;
+            
+            var keeper = _assets[path];
+            keeper?.Return(go);
         }
     }
 }
