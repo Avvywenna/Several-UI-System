@@ -26,7 +26,8 @@ namespace Airen.Common
 
         private void Start()
         {
-            OpenWindow(WindowName.HomeWindow);
+            // 测试
+            OpenWindow(WindowName.BagWindow);
         }
 
         private void PushWindow(UIBaseWindow window)

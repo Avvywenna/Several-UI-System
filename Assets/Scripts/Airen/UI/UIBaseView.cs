@@ -14,9 +14,15 @@ namespace Airen.UI
         private bool _activeSelf;
         public bool ActiveSelf => _activeSelf;
         
+        private RectTransform _rectTransform;
+        
+        public float RectWidth => _rectTransform.rect.width;
+        public float RectHeight => _rectTransform.rect.height;
+        
         private void Awake() // 脚本实例化
         {
             _activeSelf = gameObject.activeSelf;
+            _rectTransform = GetComponent<RectTransform>();
             AutoBind();
             OnCreate();
         }
@@ -59,7 +65,9 @@ namespace Airen.UI
             foreach (var field in GetType().GetFields(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance))
             {
                 var attribute = field.GetCustomAttribute<AutoBindAttribute>();
-                var fieldName = attribute?.Key ?? field.Name;
+                if (attribute == null) continue;
+                
+                var fieldName = attribute.Key ?? field.Name;
                 var combine = UIHelper.CombineString(fieldName, field.FieldType.Name);
                 if (map.TryGetValue(combine, out var component))
                 {
@@ -67,7 +75,7 @@ namespace Airen.UI
                 }
                 else
                 {
-                    Debug.LogError($"[UIBind]{name} 找不到 {fieldName} -> {field.FieldType.Name}");
+                    Debug.LogError($"[AutoBind]{name} 找不到 {fieldName} -> {field.FieldType.Name}");
                 }
             }
         }
@@ -99,10 +107,20 @@ namespace Airen.UI
         {
             
         }
-
-        protected virtual void BindData()
+        
+        public void SetWidth(float value)
         {
-            
+            _rectTransform.sizeDelta = new Vector2(value, RectHeight);
+        }
+        
+        public void SetHeight(float value)
+        {
+            _rectTransform.sizeDelta = new Vector2(RectWidth, value);
+        }
+
+        public void SetSizeDelta(float width, float height)
+        {
+            _rectTransform.sizeDelta = new Vector2(width, height);
         }
     }
 }
