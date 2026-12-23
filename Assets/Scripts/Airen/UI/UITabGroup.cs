@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Airen.Common;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace Airen.UI
         
         private List<UITabView> _tabViews;
 
-        
+        public event Action<int> OnTabChanged;
         
         private UITabView NewTabView(int index)
         {
@@ -34,6 +35,9 @@ namespace Airen.UI
             var layoutX = 0f;
             var layoutY = 0f;
             
+            var totalHeight = 0f;
+            var totalWidth = 0f;
+                       
             for (var i = 0; i < _tabViews.Count; i++)
             {
                 var tab = _tabViews[i];
@@ -41,13 +45,16 @@ namespace Airen.UI
                 {
                     tab.SetActive();
                     tab.transform.localPosition = new Vector3(layoutX, layoutY, 0);
+                    
                     if (layoutOrder == LayoutOrder.Vertical)
                     {
-                        layoutY -= (tabView.RectHeight + tabSpacing);
+                        layoutY -= tabView.RectHeight + tabSpacing;
+                        totalHeight += tabView.RectHeight;
                     }
                     else
                     {
-                        layoutX += (tabView.RectWidth + tabSpacing);
+                        layoutX += tabView.RectWidth + tabSpacing;
+                        totalWidth += tabView.RectWidth;
                     }
                 }
                 else
@@ -55,23 +62,37 @@ namespace Airen.UI
                     tab.SetInactive();
                 }
             }
+
+            if (count > 1)
+            {
+                var spacing = (count - 1) * tabSpacing;
+                if (layoutOrder == LayoutOrder.Horizontal)
+                {
+                    totalWidth += spacing;
+                }
+                else
+                {
+                    totalHeight += spacing;
+                }
+            }
             
-            if (layoutOrder == LayoutOrder.Horizontal)
-            {
-                SetWidth(layoutX);
-            }
-            else
-            {
-                SetHeight(layoutY);
-            }
+            SetSizeDelta(totalWidth, totalHeight);
         }
 
         public void OnTabSelected(UITabView tab)
         {
-            Debug.Log($"点击到 index = {tab.TabOrder}");
+            Debug.Log($"点击到 index = {tab.TabId}");
+            
+            OnTabChanged?.Invoke(tab.TabId);
         }
         protected override void OnBindData(TabGroupData data)
         {
+            if (data == null || data.Tabs == null)
+            {
+                InitTabViews(0);
+                return;
+            }
+            
             InitTabViews(data.Tabs.Count);
             for (var i = 0; i < data.Tabs.Count; i++)
             {

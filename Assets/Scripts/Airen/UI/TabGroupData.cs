@@ -4,11 +4,11 @@ namespace Airen.UI
     public class TabData : UIData
     {
         public readonly string TabName;
-        public readonly int TabOrder;
-        public TabData(string tabName, int tabOrder)
+        public readonly int TabId;
+        public TabData(string tabName, int tabId)
         {
             TabName = tabName;
-            TabOrder = tabOrder;
+            TabId = tabId;
         }
     }
     public class TabGroupData : UIData

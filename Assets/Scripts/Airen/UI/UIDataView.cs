@@ -6,6 +6,12 @@ namespace Airen.UI
     {
         public void BindData(UIData data)
         {
+            if (data == null)
+            {
+                Debug.LogError($"{GetType().Name} BindData received null.");
+                return;
+            }
+            
             if (data is not TData typedData)
             {
                 Debug.LogError(

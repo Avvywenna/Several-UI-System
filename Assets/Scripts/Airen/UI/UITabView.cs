@@ -1,7 +1,4 @@
-﻿using System;
-using TMPro;
-using UnityEngine;
-using UnityEngine.Events;
+﻿using TMPro;
 using UnityEngine.UI;
 
 namespace Airen.UI
@@ -15,17 +12,17 @@ namespace Airen.UI
         
         private UITabGroup _tabGroupUsed;
         
-        public int TabOrder {get; private set;}
+        public int TabId {get; private set;}
         protected override void OnCreate()
         {
             base.OnCreate();
             _tabGroupUsed = GetComponentInParent<UITabGroup>();
-            _tabButton.onClick.AddListener(OnClick);
+            _tabButton?.onClick.AddListener(OnClick);
         }
 
         private void OnDestroy()
         {
-            _tabButton.onClick.RemoveAllListeners();
+            _tabButton?.onClick.RemoveListener(OnClick);
             _tabGroupUsed = null;
         }
 
@@ -37,7 +34,7 @@ namespace Airen.UI
         protected override void OnBindData(TabData data)
         {
             _title.SetText(data.TabName);
-            TabOrder =  data.TabOrder;
+            TabId =  data.TabId;
         }
     }
 }
