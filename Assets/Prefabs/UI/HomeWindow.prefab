@@ -217,6 +217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6efb5e4d8148495aadd579c56e2b284e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Airen.UI.HomeWindow
+  layer: 1
 --- !u!1 &3440366094177077907
 GameObject:
   m_ObjectHideFlags: 0

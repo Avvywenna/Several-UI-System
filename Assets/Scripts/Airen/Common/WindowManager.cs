@@ -1,9 +1,8 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using Airen.Asset;
 using Airen.UI;
-using NUnit.Framework;
 using UnityEngine;
 
 namespace Airen.Common
@@ -11,12 +10,16 @@ namespace Airen.Common
     public class WindowManager : MonoSingleton<WindowManager>
     {
         private Dictionary<WindowLayer, WindowLayerEntity> _layers;
-        private List<BaseWindow> _windows;
-        private BaseWindow _top;
+        private Dictionary<WindowName, Coroutine> _coroutines;
+
+        private List<UIBaseWindow> _windows;
+        private UIBaseWindow _top;
         private Transform _root;
+        
         private void Awake()
         {
-            _windows ??= new List<BaseWindow>();
+            _windows ??= new List<UIBaseWindow>();
+            _coroutines = new Dictionary<WindowName, Coroutine>();
             RootInitial();
             LayerInitial();
         }
@@ -26,14 +29,19 @@ namespace Airen.Common
             OpenWindow(WindowName.HomeWindow);
         }
 
-        private void PushWindow(BaseWindow window)
+        private void PushWindow(UIBaseWindow window)
         {
             _windows.Add(window);
             _top = window;
         }
 
-        private void OnWindowOpen(BaseWindow window)
+        private void OnWindowOpen(UIBaseWindow window)
         {
+            PushWindow(window);
+            if (_layers.TryGetValue(window.Layer, out var layer))
+            {
+                layer.AddChild(window.transform);
+            }
             window.OnOpen();
         }
 
@@ -71,36 +79,50 @@ namespace Airen.Common
                 _layers.Add(layer, entity);
             }
         }
-
-        private async Task OpenWindowAsync(WindowName windowName)
-        {
-            var config = WindowRegistry.Get(windowName);
-            if (config == null) return;
-            
-            var go = await AssetManager.Instance.GetGameObjectAsync(config.Res);
-            if (go == null) return;
-            
-            if (_layers.TryGetValue(config.Layer, out var layer))
-            {
-                layer.AddChild(go.transform);
-                if (go.TryGetComponent<BaseWindow>(out var window))
-                {
-                    PushWindow(window);
-                    OnWindowOpen(window);
-                }
-            }
-            else
-            {
-                AssetManager.Instance.ReleaseInstance(go);
-            }
-
-        }
-
+        
+        
         public void OpenWindow(WindowName windowName)
         {
-            OpenWindowAsync(windowName);
+            if(_coroutines.ContainsKey(windowName)) return;
+            var co= StartCoroutine(OpenWindowCoroutine(windowName));
+            _coroutines[windowName] = co;
         }
 
+        private void OnWindowCreated(GameObject obj)
+        {
+            if(obj == null) return;
+            if (obj.TryGetComponent<UIBaseWindow>(out var window))
+            {
+                OnWindowOpen(window);
+            }
+        }
+
+        private IEnumerator OpenWindowCoroutine(WindowName windowName)
+        {
+            var config = WindowRegistry.Get(windowName);
+            if (config == null)
+            {
+                OnCoroutineFinished(windowName);
+                yield break;
+            }
+            
+            var awaiter = AssetManager.Instance.GetGameObjectAsync(config.Res);
+            yield return awaiter;
+            
+            OnWindowCreated(awaiter.Result);
+            OnCoroutineFinished(windowName);
+        }
+
+        private void OnCoroutineFinished(WindowName windowName)
+        {
+            _coroutines.Remove(windowName);
+        }
+
+        public void CloseWindow(WindowName windowName)
+        {
+            
+        }
+        
         private void OnDestroy()
         {
             _windows.Clear();

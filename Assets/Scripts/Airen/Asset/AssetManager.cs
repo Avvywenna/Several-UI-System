@@ -52,6 +52,8 @@ namespace Airen.Asset
             _assetPaths[ins] = path;
             return ins;
 #endif
+
+            
         }
 
         public void ReleaseInstance(GameObject go)

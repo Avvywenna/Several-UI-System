@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Airen.UI
 {
-    public class HomeWindow : BaseWindow
+    public class HomeWindow : UIBaseWindow
     {
         [AutoBind] private Button _backpack; 
         [AutoBind] private Button _store;
@@ -18,6 +18,11 @@ namespace Airen.UI
         public override void OnOpen()
         {
             Debug.Log("HomeWindow Open");
+        }
+        
+        public override void OnClose()
+        {
+            Debug.Log("HomeWindow Close");
         }
 
         private void OnStoreClick()
