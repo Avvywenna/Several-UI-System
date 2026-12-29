@@ -1,4 +1,5 @@
 ﻿using Koito.GameConfig;
+using UnityEngine;
 
 namespace Koito.ViewData
 {

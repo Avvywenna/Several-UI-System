@@ -1,14 +1,16 @@
 ﻿
 
 using Koito.Model;
+using Unity.Scripting.LifecycleManagement;
 
 namespace Koito.Manager
 {
-    public class ModelManager : MonoSingleton<ModelManager>
+    [AutoStaticsCleanup]
+    public  static partial class ModelManager
     {
-        private BagModel _bagModel;
-
-        public BagModel BagModelIns
+        private static BagModel _bagModel;
+        
+        public static BagModel BagModelIns
         {
             get
             {

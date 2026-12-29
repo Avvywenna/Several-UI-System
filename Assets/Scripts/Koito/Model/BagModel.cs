@@ -2,6 +2,7 @@
 using Koito.Common.Enum;
 using Koito.Manager;
 using Koito.ViewData;
+using UnityEngine;
 
 namespace Koito.Model
 {
@@ -20,7 +21,7 @@ namespace Koito.Model
                     _items = new List<ItemViewData>();
                     foreach (var id in _ids)
                     {
-                        var config = ConfigManager.Instance.ItemConfigHelper.GetElementById(id);
+                        var config = ConfigManager.ItemConfigHelper.GetElementById(id);
                         _items.Add(new ItemViewData(config));
                     }
                 }
@@ -43,7 +44,16 @@ namespace Koito.Model
 
         public List<ItemViewData> GetItemsByType(EnumItemType enumItemType)
         {
-            return Items.FindAll(x => x.Config.ItemType == enumItemType);
+            var typeList = new List<ItemViewData>();
+            foreach (var itemViewData in Items)
+            {
+                if (itemViewData.Config.ItemType == enumItemType)
+                {
+                    typeList.Add(itemViewData);
+                }
+            }
+
+            return typeList;
         }
         
         

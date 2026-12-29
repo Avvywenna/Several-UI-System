@@ -13,23 +13,15 @@ namespace Koito.View.Component
         [SerializeField] private TabView tabView;
         [SerializeField] private EnumLayoutOrder enumLayoutOrder;
         [SerializeField] private float tabSpacing;
-        
+
         private List<TabView> _tabViews;
 
         public event Action<int> OnTabChanged;
         
-        private TabView NewTabView(int index)
+        private TabView NewTabView()
         {
-            if (index == 0) return tabView;
             var go = Instantiate(tabView.gameObject, tabRoot);
             var component = go.GetComponent<TabView>();
-            if (component == null)
-            {
-                component = go.AddComponent<TabView>();
-            }
-
-            component.OnSelected += OnTabSelected;
-
             return component;
         }
         
@@ -38,7 +30,15 @@ namespace Koito.View.Component
             _tabViews ??= new List<TabView>();
             for (var i = _tabViews.Count; i < count; i++)
             {
-                _tabViews.Add(NewTabView(i));
+                if (i == 0)
+                {
+                    _tabViews.Add(tabView);
+                }
+                else
+                {
+                    _tabViews.Add(NewTabView());
+                }
+                _tabViews[i].OnSelected += OnTabSelected;
             }
             
             // 排版先随便实现一下
@@ -92,6 +92,13 @@ namespace Koito.View.Component
         private void OnTabSelected(TabView tab)
         {
             OnTabChanged?.Invoke(tab.TabId);
+            foreach (var view in _tabViews)
+            {
+                if (view.TabId != tab.TabId)
+                {
+                    view.Deselect();
+                }
+            }
         }
         protected override void OnBindData(TabGroupData data)
         {
@@ -109,7 +116,21 @@ namespace Koito.View.Component
             }
         }
 
-
+        public void TabSelected(int tabId)
+        {
+            foreach (var view in _tabViews)
+            {
+                if (view.TabId == tabId)
+                {
+                    view.Select();
+                }
+                else
+                {
+                    view.Deselect();
+                }
+            }
+        }
+        
         private void OnDestroy()
         {
             foreach (var tab in _tabViews)
